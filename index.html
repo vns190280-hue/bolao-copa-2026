@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolão Copa do Mundo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #0a5c36;
+    --verde-mid: #1a7a4a;
+    --verde-light: #2ecc71;
+    --ouro: #f0b429;
+    --ouro-light: #ffd97d;
+    --bg: #06200f;
+    --surface: #0d3320;
+    --surface2: #112b1c;
+    --text: #e8f5ee;
+    --text-dim: #8ab89a;
+    --red: #e74c3c;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0a5c36 0%, #06200f 60%);
+    position: relative;
+    overflow: hidden;
+    padding: 48px 24px 56px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--ouro);
+    color: var(--bg);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 10vw, 72px);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .hero h1 span { color: var(--ouro); }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  .hero-flags {
+    font-size: 28px;
+    letter-spacing: 6px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid #1a3d26;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #1a3d26;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-mid), var(--ouro));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .progress-label strong { color: var(--ouro); }
+
+  /* ── FORM CONTAINER ── */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    display: none;
+    animation: fadeUp 0.4s ease both;
+  }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    padding: 36px 0 8px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    border-bottom: 1px solid #1a3d26;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--verde-light);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .section-info h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ouro);
+    letter-spacing: 1px;
+  }
+  .section-info p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* ── FIELD ── */
+  .field {
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .field label .req { color: var(--red); margin-left: 2px; }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field select {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid #1e4a30;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--verde-light);
+    box-shadow: 0 0 0 3px rgba(46,204,113,0.15);
+  }
+  .field select option { background: var(--surface); }
+  .field-row { display: flex; gap: 12px; }
+  .field-row .field { flex: 1; }
+
+  /* ── MATCH CARD ── */
+  .round-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde-light);
+    padding: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .round-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #1a3d26, transparent);
+  }
+
+  .match-card {
+    background: var(--surface);
+    border: 1px solid #1e4a30;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .match-card:hover {
+    border-color: #2e6b42;
+    transform: translateY(-1px);
+  }
+  .match-card.filled {
+    border-color: var(--verde-mid);
+    background: #0f2e1c;
+  }
+  .match-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .match-meta .grupo {
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: var(--ouro);
+  }
+  .match-body {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .team {
+    text-align: center;
+  }
+  .team-flag { font-size: 22px; display: block; margin-bottom: 2px; }
+  .team-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+  .score-inputs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .score-input {
+    width: 52px;
+    height: 52px;
+    background: var(--bg);
+    border: 2px solid #1e4a30;
+    border-radius: var(--radius-sm);
+    color: var(--ouro);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    -moz-appearance: textfield;
+    padding: 0;
+  }
+  .score-input::-webkit-inner-spin-button,
+  .score-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .score-input:focus {
+    border-color: var(--verde-light);
+    box-shadow: 0 0 0 3px rgba(46,204,113,0.2);
+    background: #0a2515;
+  }
+  .score-input.has-value {
+    border-color: var(--verde-mid);
+    background: #0a2515;
+  }
+  .score-sep {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--text-dim);
+  }
+
+  /* ── SPECIAL BETS ── */
+  .special-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media(max-width: 500px) { .special-grid { grid-template-columns: 1fr; } }
+
+  .special-card {
+    background: var(--surface);
+    border: 1px solid #1e4a30;
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .special-card::before {
+    content: attr(data-icon);
+    position: absolute;
+    top: -10px;
+    right: -4px;
+    font-size: 56px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .special-card label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ouro);
+    margin-bottom: 6px;
+  }
+  .special-card .pts {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .special-card input {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid #1e4a30;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .special-card input:focus { border-color: var(--verde-light); }
+
+  /* ── NAVIGATION ── */
+  .nav-bar {
+    display: flex;
+    gap: 10px;
+    padding: 28px 0 0;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1.5px solid #1e4a30;
+  }
+  .btn-back:hover { border-color: var(--verde-mid); color: var(--text); }
+  .btn-next {
+    background: var(--verde-mid);
+    color: #fff;
+    flex: 1;
+    max-width: 260px;
+  }
+  .btn-next:hover { background: var(--verde-light); transform: translateY(-1px); }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--ouro), #e09500);
+    color: var(--bg);
+    flex: 1;
+    max-width: 260px;
+    font-size: 18px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,180,41,0.3); }
+
+  /* ── STEP DOTS ── */
+  .step-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1e4a30;
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--ouro); width: 20px; border-radius: 4px; }
+  .dot.done { background: var(--verde-mid); }
+
+  /* ── SUCCESS ── */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 64px 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .success-screen.show { display: block; }
+  .success-icon { font-size: 72px; margin-bottom: 20px; }
+  .success-screen h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--ouro);
+    margin-bottom: 10px;
+  }
+  .success-screen p { color: var(--text-dim); font-size: 16px; line-height: 1.6; }
+  .summary-box {
+    background: var(--surface);
+    border: 1px solid #1e4a30;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 24px auto;
+    max-width: 400px;
+    text-align: left;
+  }
+  .summary-box h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #1a3d26;
+    font-size: 14px;
+  }
+  .summary-item:last-child { border: none; }
+  .summary-item strong { color: var(--ouro); }
+
+  /* ── UTIL ── */
+  .error-msg {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 5px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+  .field.has-error input, .field.has-error select {
+    border-color: var(--red);
+  }
+
+  @media(max-width: 480px) {
+    .match-body { gap: 4px; }
+    .score-input { width: 44px; height: 44px; font-size: 24px; }
+    .team-name { font-size: 12px; }
+    .team-flag { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Bolão Oficial</div>
+  <h1>COPA DO<br><span>MUNDO 2026</span></h1>
+  <p class="hero-sub">EUA • México • Canadá &nbsp;|&nbsp; 11 Jun – 19 Jul</p>
+  <div class="hero-flags">🇧🇷🇺🇸🇲🇽🇨🇦🇩🇪🇫🇷🇦🇷🇪🇸</div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="step-dots" id="stepDots"></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">Etapa <strong>1</strong> de 5</div>
+</div>
+
+<!-- FORM -->
+<div class="container">
+
+  <!-- ══ SEÇÃO 0: CADASTRO ══ -->
+  <div class="section active" id="sec0">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-info">
+        <h2>Seus Dados</h2>
+        <p>Preencha apenas uma vez. Necessário para vincular seus palpites.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Nome Completo <span class="req">*</span></label>
+      <input type="text" id="nome" placeholder="Ex: João Silva" autocomplete="name">
+      <p class="error-msg" id="err-nome">Por favor informe seu nome.</p>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="seuemail@gmail.com" autocomplete="email">
+        <p class="error-msg" id="err-email">Email inválido.</p>
+      </div>
+      <div class="field">
+        <label>WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="whatsapp" placeholder="(11) 99999-9999" autocomplete="tel">
+        <p class="error-msg" id="err-wpp">Informe o WhatsApp.</p>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Cidade</label>
+        <input type="text" id="cidade" placeholder="São Paulo">
+      </div>
+      <div class="field">
+        <label>Como ficou sabendo?</label>
+        <select id="origem">
+          <option value="">Selecione...</option>
+          <option>WhatsApp / Grupo</option>
+          <option>Indicação de amigo</option>
+          <option>Instagram</option>
+          <option>Outro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <div></div>
+      <button class="btn btn-next" onclick="nextSection(0)">Próximo: Palpites Rodada 1 →</button>
+    </div>
+  </div>
+
+  <!-- ══ SEÇÃO 1: RODADA 1 ══ -->
+  <div class="section" id="sec1">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-info">
+        <h2>1ª Rodada — Fase de Grupos</h2>
+        <p>24 jogos &nbsp;|&nbsp; 11 a 17 de Junho &nbsp;|&nbsp; Prazo: antes do 1º jogo</p>
+      </div>
+    </div>
+    <div id="matches-r1"></div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevSection(1)">← Voltar</button>
+      <button class="btn btn-next" onclick="nextSection(1)">Próximo: Rodada 2 →</button>
+    </div>
+  </div>
+
+  <!-- ══ SEÇÃO 2: RODADA 2 ══ -->
+  <div class="section" id="sec2">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-info">
+        <h2>2ª Rodada — Fase de Grupos</h2>
+        <p>24 jogos &nbsp;|&nbsp; 18 a 23 de Junho &nbsp;|&nbsp; Prazo: antes do 1º jogo desta rodada</p>
+      </div>
+    </div>
+    <div id="matches-r2"></div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevSection(2)">← Voltar</button>
+      <button class="btn btn-next" onclick="nextSection(2)">Próximo: Rodada 3 →</button>
+    </div>
+  </div>
+
+  <!-- ══ SEÇÃO 3: RODADA 3 ══ -->
+  <div class="section" id="sec3">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-info">
+        <h2>3ª Rodada — Fase de Grupos</h2>
+        <p>24 jogos &nbsp;|&nbsp; 24 a 27 de Junho &nbsp;|&nbsp; Prazo: antes do 1º jogo desta rodada</p>
+      </div>
+    </div>
+    <div id="matches-r3"></div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevSection(3)">← Voltar</button>
+      <button class="btn btn-next" onclick="nextSection(3)">Próximo: Palpites Especiais →</button>
+    </div>
+  </div>
+
+  <!-- ══ SEÇÃO 4: ESPECIAIS ══ -->
+  <div class="section" id="sec4">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-info">
+        <h2>Palpites Especiais</h2>
+        <p>Bônus extras — palpite na seleção campeã e destaques individuais</p>
+      </div>
+    </div>
+
+    <div class="special-grid">
+      <div class="special-card" data-icon="🏆">
+        <label>🏆 Campeão</label>
+        <p class="pts">Vale 50 pontos bônus</p>
+        <input type="text" id="sp-campeao" placeholder="Ex: Brasil">
+      </div>
+      <div class="special-card" data-icon="🥈">
+        <label>🥈 Vice-Campeão</label>
+        <p class="pts">Vale 30 pontos bônus</p>
+        <input type="text" id="sp-vice" placeholder="Ex: Argentina">
+      </div>
+      <div class="special-card" data-icon="👟">
+        <label>👟 Artilheiro</label>
+        <p class="pts">Vale 25 pontos bônus</p>
+        <input type="text" id="sp-artilheiro" placeholder="Ex: Vini Jr.">
+      </div>
+      <div class="special-card" data-icon="⭐">
+        <label>⭐ Melhor Jogador</label>
+        <p class="pts">Vale 20 pontos bônus — Bola de Ouro</p>
+        <input type="text" id="sp-melhor" placeholder="Ex: Mbappé">
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevSection(4)">← Voltar</button>
+      <button class="btn btn-submit" onclick="submitForm()">✓ Enviar Palpites</button>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- SUCCESS -->
+<div class="container">
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">🏆</div>
+    <h2>Palpites Enviados!</h2>
+    <p>Seus palpites foram registrados com sucesso.<br>Boa sorte no bolão!</p>
+    <div class="summary-box">
+      <h3>Resumo</h3>
+      <div class="summary-item"><span>Nome</span><strong id="sum-nome">—</strong></div>
+      <div class="summary-item"><span>Palpites R1</span><strong id="sum-r1">—</strong></div>
+      <div class="summary-item"><span>Palpites R2</span><strong id="sum-r2">—</strong></div>
+      <div class="summary-item"><span>Palpites R3</span><strong id="sum-r3">—</strong></div>
+      <div class="summary-item"><span>Campeão</span><strong id="sum-campeao">—</strong></div>
+      <div class="summary-item"><span>Artilheiro</span><strong id="sum-art">—</strong></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-dim)">💡 Salve esta página ou tire um print como comprovante.</p>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// DADOS DOS JOGOS
+// ─────────────────────────────────────────────
+const JOGOS = {
+  r1: [
+    { num:1,  grupo:"A", data:"11/Jun 16h", timeA:"México",       flagA:"🇲🇽", timeB:"África do Sul",  flagB:"🇿🇦" },
+    { num:2,  grupo:"B", data:"11/Jun 23h", timeA:"Coreia do Sul", flagA:"🇰🇷", timeB:"Rep. Checa*",     flagB:"🇨🇿" },
+    { num:3,  grupo:"C", data:"12/Jun 16h", timeA:"Canadá",        flagA:"🇨🇦", timeB:"Itália*",         flagB:"🇮🇹" },
+    { num:4,  grupo:"D", data:"12/Jun 22h", timeA:"EUA",           flagA:"🇺🇸", timeB:"Paraguai",        flagB:"🇵🇾" },
+    { num:5,  grupo:"E", data:"13/Jun 01h", timeA:"Austrália",     flagA:"🇦🇺", timeB:"Turquia*",        flagB:"🇹🇷" },
+    { num:6,  grupo:"F", data:"13/Jun 16h", timeA:"Catar",         flagA:"🇶🇦", timeB:"Suíça",           flagB:"🇨🇭" },
+    { num:7,  grupo:"D", data:"13/Jun 19h", timeA:"Brasil",        flagA:"🇧🇷", timeB:"Marrocos",        flagB:"🇲🇦" },
+    { num:8,  grupo:"G", data:"13/Jun 22h", timeA:"Haiti",         flagA:"🇭🇹", timeB:"Escócia",         flagB:"🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
+    { num:9,  grupo:"H", data:"14/Jun 14h", timeA:"Alemanha",      flagA:"🇩🇪", timeB:"Curaçao",         flagB:"🇨🇼" },
+    { num:10, grupo:"I", data:"14/Jun 17h", timeA:"Holanda",       flagA:"🇳🇱", timeB:"Japão",           flagB:"🇯🇵" },
+    { num:11, grupo:"J", data:"14/Jun 20h", timeA:"Costa do Marfim",flagA:"🇨🇮",timeB:"Equador",         flagB:"🇪🇨" },
+    { num:12, grupo:"K", data:"14/Jun 23h", timeA:"Polônia*",      flagA:"🇵🇱", timeB:"Tunísia",         flagB:"🇹🇳" },
+    { num:13, grupo:"L", data:"15/Jun 13h", timeA:"Espanha",       flagA:"🇪🇸", timeB:"Cabo Verde",      flagB:"🇨🇻" },
+    { num:14, grupo:"F", data:"15/Jun 16h", timeA:"Bélgica",       flagA:"🇧🇪", timeB:"Egito",           flagB:"🇪🇬" },
+    { num:15, grupo:"E", data:"15/Jun 19h", timeA:"Arábia Saudita",flagA:"🇸🇦", timeB:"Uruguai",         flagB:"🇺🇾" },
+    { num:16, grupo:"C", data:"15/Jun 22h", timeA:"Irã",           flagA:"🇮🇷", timeB:"Nova Zelândia",   flagB:"🇳🇿" },
+    { num:17, grupo:"J", data:"16/Jun 14h", timeA:"Argentina",     flagA:"🇦🇷", timeB:"Argélia",         flagB:"🇩🇿" },
+    { num:18, grupo:"K", data:"16/Jun 16h", timeA:"França",        flagA:"🇫🇷", timeB:"Senegal",         flagB:"🇸🇳" },
+    { num:19, grupo:"I", data:"16/Jun 19h", timeA:"Iraque*",       flagA:"🇮🇶", timeB:"Noruega",         flagB:"🇳🇴" },
+    { num:20, grupo:"L", data:"17/Jun 01h", timeA:"Áustria",       flagA:"🇦🇹", timeB:"Jordânia",        flagB:"🇯🇴" },
+    { num:21, grupo:"H", data:"17/Jun 14h", timeA:"Portugal",      flagA:"🇵🇹", timeB:"RD Congo*",       flagB:"🇨🇩" },
+    { num:22, grupo:"G", data:"17/Jun 17h", timeA:"Inglaterra",    flagA:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", timeB:"Croácia",         flagB:"🇭🇷" },
+    { num:23, grupo:"B", data:"17/Jun 20h", timeA:"Gana",          flagA:"🇬🇭", timeB:"Panamá",          flagB:"🇵🇦" },
+    { num:24, grupo:"A", data:"17/Jun 23h", timeA:"Uzbequistão",   flagA:"🇺🇿", timeB:"Colômbia",        flagB:"🇨🇴" },
+  ],
+  r2: [
+    { num:25, grupo:"A", data:"18/Jun 13h", timeA:"Rep. Checa*",   flagA:"🇨🇿", timeB:"África do Sul",  flagB:"🇿🇦" },
+    { num:26, grupo:"C", data:"18/Jun 16h", timeA:"Suíça",         flagA:"🇨🇭", timeB:"Itália*",         flagB:"🇮🇹" },
+    { num:27, grupo:"F", data:"18/Jun 19h", timeA:"Canadá",        flagA:"🇨🇦", timeB:"Catar",           flagB:"🇶🇦" },
+    { num:28, grupo:"A", data:"18/Jun 22h", timeA:"México",        flagA:"🇲🇽", timeB:"Coreia do Sul",   flagB:"🇰🇷" },
+    { num:29, grupo:"C", data:"19/Jun 01h", timeA:"Turquia*",      flagA:"🇹🇷", timeB:"Paraguai",        flagB:"🇵🇾" },
+    { num:30, grupo:"C", data:"19/Jun 16h", timeA:"EUA",           flagA:"🇺🇸", timeB:"Austrália",       flagB:"🇦🇺" },
+    { num:31, grupo:"D", data:"19/Jun 19h", timeA:"Escócia",       flagA:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", timeB:"Marrocos",        flagB:"🇲🇦" },
+    { num:32, grupo:"D", data:"19/Jun 22h", timeA:"Brasil",        flagA:"🇧🇷", timeB:"Haiti",           flagB:"🇭🇹" },
+    { num:33, grupo:"K", data:"20/Jun 14h", timeA:"Holanda",       flagA:"🇳🇱", timeB:"Polônia*",        flagB:"🇵🇱" },
+    { num:34, grupo:"H", data:"20/Jun 17h", timeA:"Alemanha",      flagA:"🇩🇪", timeB:"Costa do Marfim", flagB:"🇨🇮" },
+    { num:35, grupo:"J", data:"20/Jun 21h", timeA:"Equador",       flagA:"🇪🇨", timeB:"Curaçao",         flagB:"🇨🇼" },
+    { num:36, grupo:"K", data:"21/Jun 01h", timeA:"Tunísia",       flagA:"🇹🇳", timeB:"Japão",           flagB:"🇯🇵" },
+    { num:37, grupo:"L", data:"21/Jun 13h", timeA:"Espanha",       flagA:"🇪🇸", timeB:"Arábia Saudita",  flagB:"🇸🇦" },
+    { num:38, grupo:"F", data:"21/Jun 16h", timeA:"Bélgica",       flagA:"🇧🇪", timeB:"Irã",             flagB:"🇮🇷" },
+    { num:39, grupo:"E", data:"21/Jun 19h", timeA:"Uruguai",       flagA:"🇺🇾", timeB:"Cabo Verde",      flagB:"🇨🇻" },
+    { num:40, grupo:"F", data:"21/Jun 22h", timeA:"Nova Zelândia", flagA:"🇳🇿", timeB:"Egito",           flagB:"🇪🇬" },
+    { num:41, grupo:"J", data:"22/Jun 14h", timeA:"Argentina",     flagA:"🇦🇷", timeB:"Áustria",         flagB:"🇦🇹" },
+    { num:42, grupo:"K", data:"22/Jun 18h", timeA:"França",        flagA:"🇫🇷", timeB:"Iraque*",         flagB:"🇮🇶" },
+    { num:43, grupo:"K", data:"22/Jun 21h", timeA:"Noruega",       flagA:"🇳🇴", timeB:"Senegal",         flagB:"🇸🇳" },
+    { num:44, grupo:"L", data:"23/Jun 00h", timeA:"Jordânia",      flagA:"🇯🇴", timeB:"Argélia",         flagB:"🇩🇿" },
+    { num:45, grupo:"G", data:"23/Jun 14h", timeA:"Portugal",      flagA:"🇵🇹", timeB:"Uzbequistão",     flagB:"🇺🇿" },
+    { num:46, grupo:"G", data:"23/Jun 17h", timeA:"Inglaterra",    flagA:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", timeB:"Gana",           flagB:"🇬🇭" },
+    { num:47, grupo:"B", data:"23/Jun 20h", timeA:"Panamá",        flagA:"🇵🇦", timeB:"Croácia",         flagB:"🇭🇷" },
+    { num:48, grupo:"A", data:"23/Jun 23h", timeA:"Colômbia",      flagA:"🇨🇴", timeB:"RD Congo*",       flagB:"🇨🇩" },
+  ],
+  r3: [
+    { num:49, grupo:"F", data:"24/Jun 16h", timeA:"Suíça",         flagA:"🇨🇭", timeB:"Canadá",          flagB:"🇨🇦" },
+    { num:50, grupo:"F", data:"24/Jun 16h", timeA:"Itália*",       flagA:"🇮🇹", timeB:"Catar",           flagB:"🇶🇦" },
+    { num:51, grupo:"D", data:"24/Jun 19h", timeA:"Escócia",       flagA:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", timeB:"Brasil",          flagB:"🇧🇷" },
+    { num:52, grupo:"D", data:"24/Jun 19h", timeA:"Marrocos",      flagA:"🇲🇦", timeB:"Haiti",           flagB:"🇭🇹" },
+    { num:53, grupo:"A", data:"24/Jun 22h", timeA:"Rep. Checa*",   flagA:"🇨🇿", timeB:"México",          flagB:"🇲🇽" },
+    { num:54, grupo:"A", data:"24/Jun 22h", timeA:"África do Sul", flagA:"🇿🇦", timeB:"Coreia do Sul",   flagB:"🇰🇷" },
+    { num:55, grupo:"J", data:"25/Jun 17h", timeA:"Equador",       flagA:"🇪🇨", timeB:"Alemanha",        flagB:"🇩🇪" },
+    { num:56, grupo:"J", data:"25/Jun 17h", timeA:"Curaçao",       flagA:"🇨🇼", timeB:"Costa do Marfim", flagB:"🇨🇮" },
+    { num:57, grupo:"I", data:"25/Jun 20h", timeA:"Japão",         flagA:"🇯🇵", timeB:"Polônia*",        flagB:"🇵🇱" },
+    { num:58, grupo:"I", data:"25/Jun 20h", timeA:"Tunísia",       flagA:"🇹🇳", timeB:"Holanda",         flagB:"🇳🇱" },
+    { num:59, grupo:"C", data:"25/Jun 23h", timeA:"Turquia*",      flagA:"🇹🇷", timeB:"EUA",             flagB:"🇺🇸" },
+    { num:60, grupo:"C", data:"25/Jun 23h", timeA:"Paraguai",      flagA:"🇵🇾", timeB:"Austrália",       flagB:"🇦🇺" },
+    { num:61, grupo:"K", data:"26/Jun 16h", timeA:"Noruega",       flagA:"🇳🇴", timeB:"França",          flagB:"🇫🇷" },
+    { num:62, grupo:"K", data:"26/Jun 16h", timeA:"Senegal",       flagA:"🇸🇳", timeB:"Iraque*",         flagB:"🇮🇶" },
+    { num:63, grupo:"L", data:"26/Jun 21h", timeA:"Cabo Verde",    flagA:"🇨🇻", timeB:"Arábia Saudita",  flagB:"🇸🇦" },
+    { num:64, grupo:"L", data:"26/Jun 21h", timeA:"Uruguai",       flagA:"🇺🇾", timeB:"Espanha",         flagB:"🇪🇸" },
+    { num:65, grupo:"F", data:"27/Jun 00h", timeA:"Egito",         flagA:"🇪🇬", timeB:"Irã",             flagB:"🇮🇷" },
+    { num:66, grupo:"F", data:"27/Jun 00h", timeA:"Nova Zelândia", flagA:"🇳🇿", timeB:"Bélgica",         flagB:"🇧🇪" },
+    { num:67, grupo:"G", data:"27/Jun 18h", timeA:"Panamá",        flagA:"🇵🇦", timeB:"Inglaterra",      flagB:"🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+    { num:68, grupo:"G", data:"27/Jun 18h", timeA:"Croácia",       flagA:"🇭🇷", timeB:"Gana",            flagB:"🇬🇭" },
+    { num:69, grupo:"H", data:"27/Jun 20h", timeA:"Colômbia",      flagA:"🇨🇴", timeB:"Portugal",        flagB:"🇵🇹" },
+    { num:70, grupo:"H", data:"27/Jun 20h", timeA:"RD Congo*",     flagA:"🇨🇩", timeB:"Uzbequistão",     flagB:"🇺🇿" },
+    { num:71, grupo:"J", data:"27/Jun 23h", timeA:"Argélia",       flagA:"🇩🇿", timeB:"Áustria",         flagB:"🇦🇹" },
+    { num:72, grupo:"J", data:"27/Jun 23h", timeA:"Jordânia",      flagA:"🇯🇴", timeB:"Argentina",       flagB:"🇦🇷" },
+  ]
+};
+
+const TOTAL_SECTIONS = 5;
+let currentSection = 0;
+const palpites = {};
+
+// ─────────────────────────────────────────────
+// RENDER MATCHES
+// ─────────────────────────────────────────────
+function renderMatches(containerID, jogos) {
+  const el = document.getElementById(containerID);
+  if (!el) return;
+  let lastGrupo = '';
+  let html = '';
+  jogos.forEach(j => {
+    if (j.grupo !== lastGrupo) {
+      html += `<div class="round-title">Grupo ${j.grupo}</div>`;
+      lastGrupo = j.grupo;
+    }
+    html += `
+    <div class="match-card" id="card-${j.num}">
+      <div class="match-meta">
+        <span class="grupo">G${j.grupo}</span>
+        <span>Jogo ${j.num}</span>
+        <span>${j.data} (Brasília)</span>
+      </div>
+      <div class="match-body">
+        <div class="team">
+          <span class="team-flag">${j.flagA}</span>
+          <span class="team-name">${j.timeA}</span>
+        </div>
+        <div class="score-inputs">
+          <input type="number" class="score-input" id="a-${j.num}" min="0" max="20"
+            placeholder="0" oninput="onScore(${j.num},'a',this.value)" inputmode="numeric">
+          <span class="score-sep">×</span>
+          <input type="number" class="score-input" id="b-${j.num}" min="0" max="20"
+            placeholder="0" oninput="onScore(${j.num},'b',this.value)" inputmode="numeric">
+        </div>
+        <div class="team">
+          <span class="team-flag">${j.flagB}</span>
+          <span class="team-name">${j.timeB}</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+function onScore(num, side, val) {
+  if (!palpites[num]) palpites[num] = { a: null, b: null };
+  palpites[num][side] = val === '' ? null : parseInt(val);
+  const inputA = document.getElementById(`a-${num}`);
+  const inputB = document.getElementById(`b-${num}`);
+  if (inputA.value !== '') inputA.classList.add('has-value');
+  else inputA.classList.remove('has-value');
+  if (inputB.value !== '') inputB.classList.add('has-value');
+  else inputB.classList.remove('has-value');
+  const card = document.getElementById(`card-${num}`);
+  if (palpites[num].a !== null && palpites[num].b !== null)
+    card.classList.add('filled');
+  else
+    card.classList.remove('filled');
+  updateProgress();
+}
+
+// ─────────────────────────────────────────────
+// PROGRESS
+// ─────────────────────────────────────────────
+function countFilled() {
+  return Object.values(palpites).filter(p => p.a !== null && p.b !== null).length;
+}
+
+function updateProgress() {
+  const filled = countFilled();
+  const total = 72;
+  const pct = Math.round((filled / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').innerHTML =
+    `<strong>${filled}</strong> / ${total} palpites`;
+  updateDots();
+}
+
+function updateDots() {
+  const dotsEl = document.getElementById('stepDots');
+  let html = '';
+  for (let i = 0; i < TOTAL_SECTIONS; i++) {
+    const cls = i < currentSection ? 'done' : (i === currentSection ? 'active' : '');
+    html += `<div class="dot ${cls}"></div>`;
+  }
+  dotsEl.innerHTML = html;
+}
+
+// ─────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────
+function nextSection(from) {
+  if (from === 0) {
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const wpp = document.getElementById('whatsapp').value.trim();
+    let ok = true;
+    const errN = document.getElementById('err-nome');
+    const errE = document.getElementById('err-email');
+    const errW = document.getElementById('err-wpp');
+    if (!nome) { errN.classList.add('show'); ok = false; }
+    else errN.classList.remove('show');
+    if (!email || !email.includes('@')) { errE.classList.add('show'); ok = false; }
+    else errE.classList.remove('show');
+    if (!wpp || wpp.length < 8) { errW.classList.add('show'); ok = false; }
+    else errW.classList.remove('show');
+    if (!ok) return;
+  }
+  document.getElementById('sec' + from).classList.remove('active');
+  currentSection = from + 1;
+  document.getElementById('sec' + currentSection).classList.add('active');
+  updateDots();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevSection(from) {
+  document.getElementById('sec' + from).classList.remove('active');
+  currentSection = from - 1;
+  document.getElementById('sec' + currentSection).classList.add('active');
+  updateDots();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─────────────────────────────────────────────
+// SUBMIT
+// ─────────────────────────────────────────────
+function submitForm() {
+  const nome = document.getElementById('nome').value.trim();
+  const filled = countFilled();
+
+  // Monta dados para exportar
+  const dados = {
+    nome,
+    email: document.getElementById('email').value.trim(),
+    whatsapp: document.getElementById('whatsapp').value.trim(),
+    cidade: document.getElementById('cidade').value.trim(),
+    campeao: document.getElementById('sp-campeao').value.trim(),
+    vice: document.getElementById('sp-vice').value.trim(),
+    artilheiro: document.getElementById('sp-artilheiro').value.trim(),
+    melhorJogador: document.getElementById('sp-melhor').value.trim(),
+    palpites,
+    timestamp: new Date().toISOString()
+  };
+
+  fetch('https://script.google.com/macros/s/AKfycbyyGbVZzTaxmSKSwh3ieQZvoAXyKw0QROWWBGISsv3WTeSC9YA9wyhdga2kPfgpV7MzIg/exec', {
+    method: 'POST',
+    body: JSON.stringify(dados)
+  })
+  .then(() => console.log('Enviado com sucesso!'))
+  .catch(err => console.error('Erro:', err));
+
+  // Mostra tela de sucesso
+  document.querySelector('.container').style.display = 'none';
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressLabel').innerHTML = '<strong>Concluído!</strong> ✓';
+
+  const s = document.getElementById('successScreen');
+  s.classList.add('show');
+  document.getElementById('sum-nome').textContent = nome;
+  document.getElementById('sum-r1').textContent = countFilledRange(1,24) + '/24';
+  document.getElementById('sum-r2').textContent = countFilledRange(25,48) + '/24';
+  document.getElementById('sum-r3').textContent = countFilledRange(49,72) + '/24';
+  document.getElementById('sum-campeao').textContent = dados.campeao || '—';
+  document.getElementById('sum-art').textContent = dados.artilheiro || '—';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function countFilledRange(from, to) {
+  let c = 0;
+  for (let i = from; i <= to; i++) {
+    if (palpites[i] && palpites[i].a !== null && palpites[i].b !== null) c++;
+  }
+  return c;
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderMatches('matches-r1', JOGOS.r1);
+  renderMatches('matches-r2', JOGOS.r2);
+  renderMatches('matches-r3', JOGOS.r3);
+  updateDots();
+  updateProgress();
+});
+</script>
+</body>
+</html>
